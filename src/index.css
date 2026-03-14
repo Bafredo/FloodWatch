@@ -1,0 +1,124 @@
+@import "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 25% 97%;
+    --foreground: 220 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 10%;
+
+    --primary: 210 85% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 20% 92%;
+    --secondary-foreground: 220 30% 15%;
+
+    --muted: 210 15% 93%;
+    --muted-foreground: 215 12% 50%;
+
+    --accent: 195 75% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 210 85% 40%;
+
+    --radius: 0.625rem;
+
+    /* Flood risk colors */
+    --risk-green: 142 71% 45%;
+    --risk-yellow: 48 96% 53%;
+    --risk-orange: 25 95% 53%;
+    --risk-red: 0 84% 50%;
+
+    /* Semantic flood tokens */
+    --water-level: 200 85% 48%;
+    --rainfall: 215 75% 55%;
+    --soil-moisture: 35 80% 50%;
+    --gauge-bg: 210 15% 93%;
+    --gauge-track: 210 20% 85%;
+
+    /* Surface variants */
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 215 25% 95%;
+    --shadow-color: 215 30% 20%;
+
+    --sidebar-background: 220 30% 12%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 210 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 25% 18%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 210 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .risk-green { background-color: hsl(var(--risk-green)); }
+  .risk-yellow { background-color: hsl(var(--risk-yellow)); }
+  .risk-orange { background-color: hsl(var(--risk-orange)); }
+  .risk-red { background-color: hsl(var(--risk-red)); }
+  .text-risk-green { color: hsl(var(--risk-green)); }
+  .text-risk-yellow { color: hsl(var(--risk-yellow)); }
+  .text-risk-orange { color: hsl(var(--risk-orange)); }
+  .text-risk-red { color: hsl(var(--risk-red)); }
+
+  .gauge-gradient {
+    background: linear-gradient(
+      to top,
+      hsl(var(--risk-green)),
+      hsl(var(--risk-yellow)) 50%,
+      hsl(var(--risk-orange)) 75%,
+      hsl(var(--risk-red))
+    );
+  }
+
+  .glass-panel {
+    background: hsl(var(--surface-elevated) / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .pulse-alert {
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 hsl(var(--risk-red) / 0.5); }
+    70% { box-shadow: 0 0 0 10px hsl(var(--risk-red) / 0); }
+    100% { box-shadow: 0 0 0 0 hsl(var(--risk-red) / 0); }
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: hsl(var(--surface-sunken));
+  font-family: inherit;
+  z-index: 0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px hsl(var(--shadow-color) / 0.12);
+}
